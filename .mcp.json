@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "prod-org-mcp": {
+      "type": "streamable-http",
+      "url": "https://orgfarm-84f578da0e-dev-ed.develop.lightning.force.com"
+    }
+  }
+}
