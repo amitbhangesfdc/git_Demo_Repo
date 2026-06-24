@@ -1,0 +1,16 @@
+<template>
+
+    <template if:false={isGuest}>
+
+
+        <div class="slds-align_absolute-center">
+
+            <lightning-button-menu icon-name="action:new_person_account" icon-size="large">
+                <lightning-menu-item onclick={handleLogOut} label="Log Out" value="logout"></lightning-menu-item>
+            </lightning-button-menu>
+
+        </div>
+
+    </template>
+
+</template>

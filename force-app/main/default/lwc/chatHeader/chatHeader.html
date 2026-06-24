@@ -1,0 +1,61 @@
+<template>
+    <!-- Back button -->
+    <template if:true={showBackButton}>
+        <button class="headerButton backButton" onclick={onBackButtonClick}>
+            <lightning-icon icon-name="utility:back" variant="inverse" size="x-small"></lightning-icon>
+        </button>
+    </template>
+
+    <!-- Header menu -->
+    <section class={menuClass}>
+        <template if:true={showMenuButton}>
+            <!-- Menu button -->
+            <button class="headerButton menuButton" onclick={onMenuButtonClick}>
+                <lightning-icon icon-name="utility:threedots_vertical" variant="inverse" size="x-small"></lightning-icon>
+            </button>
+        </template>
+
+        <!-- Menu options-->
+        <section class="optionsMenu slds-dropdown slds-dropdown_left slds-nubbin_top-left">
+            <ul class="slds-dropdown__list">
+                <!-- Bot menu options -->
+                <template for:each={chatbotOptionsMenu} for:item="option">
+                    <li class="slds-dropdown__item" key={option.optionIdentifier}>
+                        <button class="chatbotMenuOption"
+                                value={option.optionIdentifier}
+                                onclick={onMenuOptionClick}>
+                            <span value={option.optionIdentifier}>{option.title}</span>
+                        </button>
+                    </li>
+                </template>
+
+            <!-- End chat option -->
+            <li class="slds-dropdown__item">
+                <button class="chatbotMenuOption"
+                        onclick={onEndChatClick}>
+                    <span class="slds-text-color_error">End Chat</span>
+                </button>
+            </li>
+            </ul>
+        </section>
+    </section>
+
+    <!-- Header logo -->
+    <!-- Replace this with your logo file. -->
+    <lightning-icon class="slds-m-right_small" variant="inverse" icon-name="utility:einstein" ></lightning-icon>
+
+    <!-- Header text -->
+    <h2>Service Craft Agent</h2>
+
+    <!-- Minimize button -->
+    <button class="headerButton minimizeButton" onclick={onMinimizeButtonClick}>
+        <lightning-icon icon-name="utility:chevrondown" variant="inverse" size="x-small"></lightning-icon>
+    </button>
+
+    <!-- Close button -->
+    <template if:true={showCloseButton}>
+        <button class="headerButton closeButton" onclick={onCloseButtonClick}>
+            <lightning-icon icon-name="utility:close" variant="inverse" size="x-small"></lightning-icon>
+        </button>
+    </template>
+</template>
